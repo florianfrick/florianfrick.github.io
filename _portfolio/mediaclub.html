@@ -27,13 +27,18 @@ tags:
     margin: 0;
     text-align: center;
   }
-  .mediaclub-shots img {
+  .mediaclub-shots img,
+  .mediaclub-shots video {
     display: block;
     width: 100%;
     height: auto;
     border-radius: 10px;
     border: 1px solid #e2d3c2;
     box-shadow: 0 8px 20px -14px rgba(60, 35, 15, 0.5);
+  }
+  .mediaclub-shots video {
+    aspect-ratio: 1080 / 2340;
+    background: #000;
   }
   .mediaclub-shots figcaption {
     margin-top: 6px;
@@ -116,7 +121,8 @@ tags:
     border-left-color: #d97757;
     color: #f1e6de;
   }
-  html[data-theme="dark"] .mediaclub-shots img {
+  html[data-theme="dark"] .mediaclub-shots img,
+  html[data-theme="dark"] .mediaclub-shots video {
     border-color: #666;
   }
   html[data-theme="dark"] .mediaclub-shots figcaption {
@@ -144,7 +150,7 @@ tags:
 </style>
 
 <p class="mediaclub-note">
-  <strong>Release Status:</strong> Android APK available via GitHub releases. Google Play release pending.
+  <strong>Release Status:</strong> Android APK available via GitHub releases. iOS in the works. Google Play &amp; Apple Store release deferred.
 </p>
 
 <p>
@@ -162,6 +168,13 @@ tags:
 
 <h3>Screenshots</h3>
 <div class="mediaclub-shots">
+  <figure>
+    <video controls playsinline preload="metadata" poster="/images/mediaclub/demo-poster.png" aria-label="MediaClub v1.9 demo video, 73 seconds">
+      <source src="/images/mediaclub/demo-v1.9.mp4" type="video/mp4">
+      Your browser does not support embedded video.
+    </video>
+    <figcaption>v1.9 demo (73s)</figcaption>
+  </figure>
   <figure>
     <img src="/images/mediaclub/clubs.png" alt="My Clubs home screen with the My Library card, create club and join controls, and club cards">
     <figcaption>My Clubs &amp; personal library</figcaption>
