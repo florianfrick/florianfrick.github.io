@@ -1,0 +1,242 @@
+---
+title: "MediaClub"
+excerpt: "An Android app for friends to schedule and track media together. See which books, movies, and shows your group is reading/watching, pose questions, rate your favorites, and compare preferences."
+collection: portfolio
+order: -1
+header:
+  teaser: /images/mediaclub/preview.png
+tags:
+  - AWS
+  - Android
+  - Kotlin
+  - Compose
+  - NoSQL
+---
+
+<style>
+  .mediaclub-shots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0 0 1.5rem;
+  }
+  .mediaclub-shots figure {
+    flex: 0 1 174px;
+    margin: 0;
+    text-align: center;
+  }
+  .mediaclub-shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid #e2d3c2;
+    box-shadow: 0 8px 20px -14px rgba(60, 35, 15, 0.5);
+  }
+  .mediaclub-shots figcaption {
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: #8a7a6d;
+  }
+  .mediaclub-arch-details {
+    margin: 0 0 1.5rem;
+    border: 1px solid #e2d3c2;
+    border-radius: 10px;
+    background: #fbf7f2;
+    overflow: hidden;
+  }
+  .mediaclub-arch-details summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #5c5248;
+    list-style: none;
+    user-select: none;
+  }
+  .mediaclub-arch-details summary::-webkit-details-marker {
+    display: none;
+  }
+  .mediaclub-arch-details summary::before {
+    content: "";
+    width: 0;
+    height: 0;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 6px solid #9e3b2c;
+    transition: transform 0.15s ease;
+  }
+  .mediaclub-arch-details[open] summary::before {
+    transform: rotate(90deg);
+  }
+  .mediaclub-arch-details[open] summary {
+    border-bottom: 1px solid #e2d3c2;
+  }
+  .mediaclub-arch-hint {
+    margin-left: auto;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #8a7a6d;
+  }
+  .mediaclub-arch-details .when-open {
+    display: none;
+  }
+  .mediaclub-arch-details[open] .when-closed {
+    display: none;
+  }
+  .mediaclub-arch-details[open] .when-open {
+    display: inline;
+  }
+  .mediaclub-arch-body {
+    padding: 12px;
+  }
+  .mediaclub-arch-body img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid #e2d3c2;
+    background: #f8fafc;
+  }
+  .mediaclub-note {
+    margin: 0 0 1.5rem;
+    padding: 10px 14px;
+    border-left: 3px solid #9e3b2c;
+    background: #fbf3eb;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.92rem;
+    color: #5c5248;
+  }
+  html[data-theme="dark"] .mediaclub-note {
+    background: #4f4039;
+    border-left-color: #d97757;
+    color: #f1e6de;
+  }
+  html[data-theme="dark"] .mediaclub-shots img {
+    border-color: #666;
+  }
+  html[data-theme="dark"] .mediaclub-shots figcaption {
+    color: #c9cdd1;
+  }
+  html[data-theme="dark"] .mediaclub-arch-details {
+    border-color: #666;
+    background: #3a3d40;
+  }
+  html[data-theme="dark"] .mediaclub-arch-details summary {
+    color: #f1e6de;
+  }
+  html[data-theme="dark"] .mediaclub-arch-details summary::before {
+    border-left-color: #d97757;
+  }
+  html[data-theme="dark"] .mediaclub-arch-details[open] summary {
+    border-bottom-color: #666;
+  }
+  html[data-theme="dark"] .mediaclub-arch-hint {
+    color: #c9cdd1;
+  }
+  html[data-theme="dark"] .mediaclub-arch-body img {
+    border-color: #666;
+  }
+</style>
+
+<p class="mediaclub-note">
+  <strong>Release Status:</strong> Android APK available via GitHub releases. Google Play release pending.
+</p>
+
+<p>
+  MediaClub is an Android app for friends to schedule and track media together. See which books, movies, and shows your group is reading/watching, pose questions, rate your favorites, and compare preferences.
+  Members can track and compare progress, ratings, and custom questions/answers.
+  Clubs can schedule meetings including recurring ones with assigned member responsibility, customize notifications, and RSVP to stay organized.
+  Clubs can compare their interests with fun graphs and charts.
+</p>
+
+<p>
+  <a href="https://github.com/florianfrick/MediaClub"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub repository</a> &middot;
+  <a href="https://github.com/florianfrick/MediaClub/releases/latest"><i class="fa-solid fa-download" aria-hidden="true"></i> Latest Android APK</a>
+</p>
+
+
+<h3>Screenshots</h3>
+<div class="mediaclub-shots">
+  <figure>
+    <img src="/images/mediaclub/clubs.png" alt="My Clubs home screen with the My Library card, create club and join controls, and club cards">
+    <figcaption>My Clubs &amp; personal library</figcaption>
+  </figure>
+  <figure>
+    <img src="/images/mediaclub/library.png" alt="Club library Ongoing tab with member progress bars, hearts, ratings, and an add-media button">
+    <figcaption>Ongoing club library</figcaption>
+  </figure>
+  <figure>
+    <img src="/images/mediaclub/item-detail.png" alt="Item detail screen for Dune with progress card, update progress, completion, questions, and rating actions">
+    <figcaption>Item detail &amp; progress</figcaption>
+  </figure>
+  <figure>
+    <img src="/images/mediaclub/charts.png" alt="Scores tab showing the club rating versus general rating scatter chart">
+    <figcaption>Club vs. general ratings</figcaption>
+  </figure>
+  <figure>
+    <img src="/images/mediaclub/meetings.png" alt="Meetings screen with a month calendar, selected day agenda, and regular meetings section">
+    <figcaption>Meetings calendar</figcaption>
+  </figure>
+</div>
+
+
+<h3>Architecture</h3>
+<ul>
+  <li>The Android client is written in Kotlin with Jetpack Compose.</li>
+  <li>The API layer uses AWS API Gateway to validate requests (Cognito's JWT), throttle traffic, and forward requests to an AWS Lambda function.</li>
+  <li>The Lambda (Kotlin/JVM) applies app logic to gateway events and creates NoSQL requests.</li>
+  <li>The backend uses DynamoDB (NoSQL) for domain data and Cognito for user authentication. Firebase (FID) is used to deliver push notifications.</li>
+  <li>Infrastructure defined as TypeScript code with AWS CDK. GitHub Actions used for CI/CD</li>
+</ul>
+<details class="mediaclub-arch-details">
+  <summary>
+    <span>Architecture diagram</span>
+    <span class="mediaclub-arch-hint">
+      <span class="when-closed">click to expand</span>
+      <span class="when-open">click to collapse</span>
+    </span>
+  </summary>
+  <div class="mediaclub-arch-body">
+    <a href="/images/mediaclub/architecture.png" target="_blank" rel="noopener" title="Open the architecture diagram full size">
+      <img src="/images/mediaclub/architecture.png" alt="MediaClub system map: Android app, AWS API Gateway, EventBridge, three Lambdas, DynamoDB, SSM Parameter Store, metadata APIs, and FCM push">
+    </a>
+  </div>
+</details>
+
+
+<h3>Mobile-Specific Considerations &amp; Features</h3>
+<ul>
+  <li>Caching for offline reads and warm startups.</li>
+  <li>Light &amp; Dark modes.</li>
+  <li>In-app and push notifications for club activity. Syncs across timezones and displays in a device's local time</li>
+  <li>Compatibility tests performed across android versions, device, font scales, and portrait/landscape views.</li>
+  <li>Media metadata acquired with best-effort but manual fallbacks from public API's.</li>
+  <li>Club governance and user data-ownership ensures privacy and protection against bad actors.</li>
+</ul>
+
+
+
+<h3>Tests &amp; verification</h3>
+<ul>
+  <li><strong>Unit tests</strong> for Kotlin domain rules, API behavior, and Compose UI.</li>
+  <li><strong>Integration tests</strong> for API routing and repository access.</li>
+  <li><strong>System tests</strong> with scripted emulator tests of actual user behavior against real backend.</li>
+  <li><strong>Compatibility tests</strong> ran across 10 emulator profiles/devices, system font scales, landscape, etc.</li>
+</ul>
+
+<h3>Tools &amp; languages</h3>
+<ul>
+  <li>Kotlin, Jetpack Compose</li>
+  <li>AWS Lambda, API Gateway, DynamoDB, Cognito, SSM, SNS, Firebase Installation ID</li>
+  <li>AWS CDK (TypeScript), GitHub Actions</li>
+  <li>Hardcover API, Open Library, TMDB</li>
+</ul>
+
+<p>
+  Code available on <a href="https://github.com/florianfrick/MediaClub"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>.
+</p>

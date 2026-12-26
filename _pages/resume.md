@@ -7,7 +7,7 @@ redirect_from:
   - /cv
 ---
 
-[Download resume (PDF)](/files/resume.pdf)
+[<i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Download resume (PDF)](/files/resume.pdf)
 
 
 <div class="responsive-iframe-container">

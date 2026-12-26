@@ -7,9 +7,235 @@ author_profile: true
 
 {% include base_path %}
 
+<style>
+  /* Portfolio grid (scoped to this page): 3-column card layout that keeps the
+     profile sidebar on desktop and hides it on narrow screens. */
+  @media (min-width: 1024px) {
+    #main { max-width: 1500px; }
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 22px;
+    margin: 0.5rem 0 2rem;
+  }
+
+  .portfolio-card {
+    display: flex;
+    height: 100%;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--global-border-color, #e2e8ee);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(15, 35, 55, 0.05);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .portfolio-card:hover {
+    transform: translateY(-4px);
+    border-color: #c3d3df;
+    box-shadow: 0 14px 28px -18px rgba(15, 35, 55, 0.45);
+  }
+
+  #main .page__content a.portfolio-card__link,
+  #main .page__content a.portfolio-card__link:hover {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .portfolio-card__media {
+    aspect-ratio: 16 / 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #f2f5f8;
+    border-bottom: 1px solid var(--global-border-color, #e2e8ee);
+  }
+  .portfolio-card__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.25s ease;
+  }
+  .portfolio-card:hover .portfolio-card__media img {
+    transform: scale(1.035);
+  }
+
+  .portfolio-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 16px 16px;
+  }
+
+  #main .page__content h2.portfolio-card__title {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    font-size: 1.02rem !important;
+    font-weight: 700;
+    line-height: 1.35 !important;
+    color: #1f2d38;
+    transition: color 0.15s ease;
+  }
+  .portfolio-card:hover .portfolio-card__title {
+    color: #1f7fa3;
+  }
+
+  #main .page__content .portfolio-card__excerpt {
+    margin: 0 !important;
+    font-size: 0.79rem !important;
+    line-height: 1.48 !important;
+    color: #5b6770;
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  #main .page__content .portfolio-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 2px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  #main .page__content .portfolio-card__tags li.portfolio-tag {
+    display: inline-block;
+    margin: 0 !important;
+    padding: 2px 8px !important;
+    font-size: 0.67rem !important;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.5 !important;
+    color: #3f5a6b;
+    background: #edf2f6;
+    border: 1px solid #d7e2ea;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  #main .page__content .portfolio-card__tags li.portfolio-tag::before {
+    content: none !important;
+  }
+  #main .page__content .portfolio-card__tags li.portfolio-tag i {
+    margin-right: 0.35em;
+    font-size: 0.85em;
+  }
+
+  /* Dark theme: cards sit slightly lighter than the #474747 page background with
+     darker media wells and readable body text. */
+  html[data-theme="dark"] .portfolio-card {
+    background: #545454;
+    border-color: #676767;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+  html[data-theme="dark"] .portfolio-card:hover {
+    border-color: #86a7ba;
+    box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.8);
+  }
+  html[data-theme="dark"] .portfolio-card__media {
+    background: #3a3d40;
+    border-bottom-color: #666;
+  }
+  html[data-theme="dark"] #main .page__content h2.portfolio-card__title {
+    color: #f4f6f8;
+  }
+  html[data-theme="dark"] .portfolio-card:hover .portfolio-card__title {
+    color: #64c9e6;
+  }
+  html[data-theme="dark"] #main .page__content .portfolio-card__excerpt {
+    color: #d2d5d8;
+  }
+  html[data-theme="dark"] #main .page__content .portfolio-card__tags li.portfolio-tag {
+    color: #d8ebf5;
+    background: #3d4a52;
+    border-color: #5c6c77;
+  }
+
+  /* Tablet / phone: the profile sidebar stacks compactly at the top of the
+     page (theme default); give the grid full width below it. */
+  @media (max-width: 1023px) {
+    #main .page {
+      width: 100% !important;
+      max-width: 100% !important;
+      float: none !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+  }
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .portfolio-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 860px) {
+    .portfolio-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+  @media (max-width: 560px) {
+    .portfolio-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
 
 {% assign sorted_portfolio = site.portfolio | sort: 'order' %}
-{% for post in sorted_portfolio %}
-  {% include archive-single.html %}
-{% endfor %}
-
+<div class="portfolio-grid">
+  {% for post in sorted_portfolio %}
+    {% assign teaser = post.header.teaser %}
+    <article class="portfolio-card">
+      <a class="portfolio-card__link" href="{{ post.url | relative_url }}" rel="permalink" aria-label="{{ post.title | escape }}">
+        <div class="portfolio-card__media">
+          {% if teaser %}
+            <img src="{{ teaser | relative_url }}" alt="{{ post.title | escape }} preview" loading="lazy">
+          {% endif %}
+        </div>
+        <div class="portfolio-card__body">
+          <h2 class="portfolio-card__title">{{ post.title | escape }}</h2>
+          {% if post.tags.size > 0 %}
+            <ul class="portfolio-card__tags">
+              {% for tag in post.tags %}
+                {% assign tag_key = tag | downcase %}
+                {% case tag_key %}
+                  {% when 'android' %}{% assign tag_icon = 'fa-brands fa-android' %}
+                  {% when 'aws' %}{% assign tag_icon = 'fa-brands fa-aws' %}
+                  {% when 'javascript' %}{% assign tag_icon = 'fa-brands fa-js' %}
+                  {% when 'python' %}{% assign tag_icon = 'fa-brands fa-python' %}
+                  {% when 'react' %}{% assign tag_icon = 'fa-brands fa-react' %}
+                  {% when 'compose' %}{% assign tag_icon = 'fa-solid fa-layer-group' %}
+                  {% when 'kotlin' %}{% assign tag_icon = 'fa-solid fa-code' %}
+                  {% when 'sql' or 'nosql' %}{% assign tag_icon = 'fa-solid fa-database' %}
+                  {% when 'ocr' or 'computer vision' %}{% assign tag_icon = 'fa-solid fa-eye' %}
+                  {% when 'robotics' or 'ros2' %}{% assign tag_icon = 'fa-solid fa-robot' %}
+                  {% when 'hardware' or 'raspberry pi' %}{% assign tag_icon = 'fa-solid fa-microchip' %}
+                  {% when 'machine learning' or 'pytorch' or 'transformers' or 'nlp' %}{% assign tag_icon = 'fa-solid fa-brain' %}
+                  {% when 'data science' or 'data mining' %}{% assign tag_icon = 'fa-solid fa-chart-line' %}
+                  {% when 'finetuning' %}{% assign tag_icon = 'fa-solid fa-sliders' %}
+                  {% when 'agentic chatbot' %}{% assign tag_icon = 'fa-solid fa-comments' %}
+                  {% when 'langgraph' or 'graphql' %}{% assign tag_icon = 'fa-solid fa-diagram-project' %}
+                  {% when 'web' %}{% assign tag_icon = 'fa-solid fa-globe' %}
+                  {% else %}{% assign tag_icon = 'fa-solid fa-tag' %}
+                {% endcase %}
+                <li class="portfolio-tag"><i class="{{ tag_icon }}" aria-hidden="true"></i>{{ tag }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+          {% if post.excerpt %}
+            <p class="portfolio-card__excerpt">{{ post.excerpt | strip_html | strip_newlines | normalize_whitespace }}</p>
+          {% endif %}
+        </div>
+      </a>
+    </article>
+  {% endfor %}
+</div>

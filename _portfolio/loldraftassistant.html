@@ -1,8 +1,19 @@
 ---
-title: "Professional League of Legends Draft Assistant (Web + Android App)"
-excerpt: "A draft assistant for League of Legends tournaments: novel model architecture & LangGraph orchestration and shipped serverlessly on AWS and in an Android app alongside a chat agent. <br/><br/><img src='/images/draftassistant/webapp.png' style='height: 420px; width: auto;'>"
+title: "Professional League of Legends Draft Assistant"
+excerpt: "A draft assistant for League of Legends tournaments: custom set-transformer models and LangGraph agent orchestration, shipped serverlessly on AWS and in an Android app."
 collection: portfolio
 order: 1
+header:
+  teaser: /images/draftassistant/webapp.png
+tags:
+  - AWS
+  - Web
+  - Android
+  - PyTorch
+  - Transformers
+  - Finetuning
+  - LangGraph
+  - SQL
 ---
 
 <style>
@@ -44,7 +55,7 @@ order: 1
 
 <p>
   I built a AWS Web App and a Kotlin Android App to suggest live draft moves with an agent to provide explanation, transparent tool calling, and allow user guiding. I built novel model architectures specifically for this task, finetuned open weight models, and implemented LangGraph agentic tool calling to improve performance and allow user input.
-  The models were written in PyTorch and trained with 47k pro drafts using both masked and causal modelling. Full code and release notes on <a href="https://github.com/florianfrick/draft-analysis">GitHub</a>.
+  The models were written in PyTorch and trained with 47k pro drafts using both masked and causal modelling. Full code and release notes on <a href="https://github.com/florianfrick/draft-analysis"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>.
 </p>
 
 <h3>Tools &amp; languages</h3>
@@ -57,7 +68,7 @@ order: 1
 <h3>Live web demo</h3>
 <p>
   Try the embedded browser version below. It is hosted serverlessly on AWS so it takes a few moments to load on a cold start.
-  <a href="https://wdxcco2fjrfqsw6qu3fshe23zi0pbwpt.lambda-url.us-west-2.on.aws/" target="_blank" rel="noopener">Open standalone version</a>.
+  <a href="https://wdxcco2fjrfqsw6qu3fshe23zi0pbwpt.lambda-url.us-west-2.on.aws/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Open standalone version</a>.
 </p>
 <iframe class="draft-demo"
         src="https://wdxcco2fjrfqsw6qu3fshe23zi0pbwpt.lambda-url.us-west-2.on.aws/"

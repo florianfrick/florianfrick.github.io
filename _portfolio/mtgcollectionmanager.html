@@ -1,0 +1,89 @@
+---
+title: "MTG Collection Manager"
+excerpt: "An Android app to scan a card collection, automatically identify them with optical character recognition, and create a sell plan to maximize money and convenience."
+collection: portfolio
+order: 3
+header:
+  teaser: /images/mtgcards/preview.png
+tags:
+  - Android
+  - JavaScript
+  - OCR
+  - SQL
+---
+
+<style>
+  .mtg-shots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0 0 1.5rem;
+  }
+  .mtg-shots figure {
+    flex: 0 1 150px;
+    margin: 0;
+    text-align: center;
+  }
+  .mtg-shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 9px;
+    border: 1px solid #e2d3c2;
+    box-shadow: 0 8px 20px -14px rgba(60, 35, 15, 0.5);
+  }
+  .mtg-shots figcaption {
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: #8a7a6d;
+  }
+</style>
+
+<p>
+  I built this simple app for personal use to easily scan my collection and automatically identify where to sell cards for their best value.
+  For real time inference, the app uses Google's bundled ML Kit OCR to identify the name, set, and collector number on the card, generate a confidence score,
+  and either automatically add the card to a user's collection or flag it for review.
+  The app uses Scryfall for card data, prices, etc. and generates a plan to sell with adjustable shipping, fee, etc. parameters and automatic buy/sell list analysis.
+</p>
+
+<p>
+  <a href="https://github.com/florianfrick/mtg-card-collection-manager"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub repository</a> &middot;
+  <a href="https://github.com/florianfrick/mtg-card-collection-manager/releases/latest"><i class="fa-solid fa-download" aria-hidden="true"></i> Latest Android APK</a>
+</p>
+
+<h3>Screenshots</h3>
+<div class="mtg-shots">
+  <figure>
+    <img src="/images/mtgcards/camera.png" alt="Camera scan tab with start scanning button, foil toggle, and grade dropdown">
+    <figcaption>Camera scan</figcaption>
+  </figure>
+  <figure>
+    <img src="/images/mtgcards/by-name.png" alt="Name search results with Add to collection and Add foil to collection buttons">
+    <figcaption>Name search</figcaption>
+  </figure>
+  <figure>
+    <img src="/images/mtgcards/collection.png" alt="Collection page with value history, set completion, filters, and card gallery">
+    <figcaption>Collection</figcaption>
+  </figure>
+  <figure>
+    <img src="/images/mtgcards/sell-plan.png" alt="Sell plan page comparing listing individually with a buylist box">
+    <figcaption>Sell plan</figcaption>
+  </figure>
+</div>
+
+<h3>Architecture</h3>
+<p>
+  The app uses one JavaScript codebase for the web and mobile view. Each view uses a different OCR and database for the sake of conveience: a native ML Kit OCR plugin and IndexedDB storage for mobile 
+  while an optional Node.js server runs the same pages with SQLite and a Python RapidOCR sidecar,.
+  GitHub Actions is used to run unit tests, builds the Android APK, and release the app.
+</p>
+
+<h3>Technologies</h3>
+<ul>
+  <li>JavaScript, Node.js, Capacitor</li>
+  <li>SQLite, IndexedDB</li>
+  <li>ML Kit Text Recognition, RapidOCR</li>
+  <li>GitHub Actions</li>
+</ul>

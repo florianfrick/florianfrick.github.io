@@ -51,4 +51,9 @@ html[data-theme="dark"] {
     --global-text-color                 : #{$text};
     --global-text-color-light           : #f3f3f3;
     --global-thead-color                : #{$background-lighter};
+
+    .sidebar .social-icons i,
+    .page__footer .social-icons i {
+        color: $text;
+    }
 }
