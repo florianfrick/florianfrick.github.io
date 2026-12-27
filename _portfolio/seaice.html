@@ -31,7 +31,10 @@ of 89% and a mean IoU of 0.50 compared to U-Net's 83% accuracy and 0.44 IoU.
 While this model might not be generalizable enough to reliably implement in industry applications, it is a positive step forward 
 towards automating sea ice mapping.
 <hr>
-This examples illustrates how closely the model's predictions of sea ice concentration match the ground truth map.
+This embedded map demonstrates the model's performance in the bigger picture against the "ground truth" charts. Note the scarce coverage - a big limitation of sentinel 2's optical imagery.
+Other methods such as microwave imaging work during polar night and pierce clouds, but optical imagery can still be useful for high resolution imagery, intuitive visuals, and it is unaffected by wind or waves.
+Thus, synthesizing many sensors and even a dynamics model would be the ideal solution for accurate sea ice mapping.
+This experiment demonstrates how a finetuned Segformer can extract the signal from the sensors, and provides a promising approach.
 <br/><br/>
 <div style="width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid #334155; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.35); background: #070c13;">
   <iframe id="seaice-atlas-embed" src="/seaice/index.html" title="Hudson Bay Sea Ice Mapping interactive atlas" style="display: block; width: 100%; height: 1500px; border: 0; background: #070c13;"></iframe>
