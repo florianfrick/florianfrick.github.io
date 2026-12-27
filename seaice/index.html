@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hudson Bay Patch Atlas</title>
+  <meta name="description" content="A static patch mosaic of Hudson Bay sea ice: Sentinel-2 imagery, CIS analyst charts and a SegFormer-B4 prediction.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="eyebrow">Finetuning · Computer Vision · Transformers</div>
+      <h1>Hudson Bay Sea Ice Mapping</h1>
+      <p class="dek">
+        Comparison of expert's manual sea ice mapping with a finetuned semantic segmentation model
+        using false-color optical satellite imagery (Sentinel 2).
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="map-column" aria-label="Hudson Bay patch map">
+        <div class="map-card">
+          <div class="map-toolbar">
+            <div class="toolbar-left">
+              <div class="timeline" aria-label="2018 weekly timeline">
+                <div class="timeline-top">
+                  <span class="timeline-year">2018</span>
+                  <span class="timeline-current" id="timeline-current">Weekly · ±7-day window</span>
+                </div>
+                <div class="timeline-rail">
+                  <div class="timeline-fill" id="timeline-fill"></div>
+                  <div class="timeline-dots" id="timeline-dots" aria-hidden="true"></div>
+                  <input id="date-slider" type="range" min="0" max="52" step="1" value="23"
+                         aria-label="Weekly frame through 2018">
+                </div>
+                <div class="timeline-months" id="timeline-months" aria-hidden="true"></div>
+              </div>
+              <button class="play-btn" id="play-btn" type="button" aria-pressed="false" title="Play through the 2018 weekly frames (space)">
+                <span class="play-icon" aria-hidden="true">▶</span><span class="play-label">Play</span>
+              </button>
+            </div>
+            <div class="control-group layer-group" id="layer-controls" role="tablist" aria-label="Layer">
+              <button class="chip" data-layer="image" role="tab" aria-selected="false">S2 Satellite</button>
+              <button class="chip" data-layer="truth" role="tab" aria-selected="true">CIS chart</button>
+              <button class="chip" data-layer="pred" role="tab" aria-selected="false">Model</button>
+              <button class="chip chip-compare" data-layer="compare" role="tab" aria-selected="false" title="Split view: drag the divider to compare chart and model">Compare</button>
+            </div>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="stage" id="stage">
+              <img id="basemap" class="map-img" src="assets/basemap.png" alt="" draggable="false">
+              <img id="img-image" class="map-img layer" alt="Sentinel-2 false-colour patch mosaic" draggable="false">
+              <img id="img-truth" class="map-img layer is-active" alt="CIS analyst chart patch mosaic" draggable="false">
+              <img id="img-pred" class="map-img layer" alt="SegFormer prediction patch mosaic" draggable="false">
+              <div class="map-labels" id="map-labels" aria-hidden="true"></div>
+              <div class="map-orientation" aria-hidden="true">
+                <div class="north-arrow"><span>N</span><i></i></div>
+                <div class="scale-bar"><b id="scale-fill"></b><span>500 km</span></div>
+              </div>
+              <canvas id="hover-layer" width="1800" height="1542" aria-hidden="true"></canvas>
+              <div class="compare-ui" id="compare-ui">
+                <div class="compare-line" id="compare-line"></div>
+                <button class="compare-handle" id="compare-handle" type="button" role="slider"
+                        aria-label="Compare CIS chart and model prediction"
+                        aria-valuemin="4" aria-valuemax="96" aria-valuenow="50">↔</button>
+                <span class="compare-tag compare-left">CIS chart</span>
+                <span class="compare-tag compare-right">SegFormer Model (B4)</span>
+              </div>
+              <div class="map-caption">
+                <div class="caption-date" id="caption-date">—</div>
+                <div class="caption-meta" id="caption-meta">—</div>
+              </div>
+              <div class="tooltip" id="tooltip" hidden></div>
+              <div class="map-hint" id="map-hint">Hover a tile · <kbd>1</kbd>–<kbd>4</kbd> views · <kbd>←</kbd><kbd>→</kbd> dates · <kbd>space</kbd> play</div>
+            </div>
+          </div>
+
+          <div class="legend-row" id="legend"></div>
+        </div>
+
+        <div class="notes-grid">
+          <article class="note">
+            <h2>Coverage</h2>
+            <p>
+              The map has sparse coverage because the sentinel-2 satellite only covers a subset of
+              the bay with each pass. Additionally, the false color band can not pierce clouds,
+              so cloudy patches are dismissed. The map shows the best guess of the bay on a given date.
+            </p>
+          </article>
+          <article class="note">
+            <h2>Coverage</h2>
+            <div class="coverage-graph" id="coverage-graph" role="img"
+                 aria-label="Patches available in each ±7-day window through 2018"></div>
+            <p class="graph-caption" id="graph-caption"></p>
+          </article>
+          <article class="note">
+            <h2>Granularity</h2>
+            <p>
+              The model performs semantic segmentation rather than dense regression. This is because
+              the sea ice concentration is typically separated into categories and intervals
+              (e.g. land, open water, fast ice, 10–20% ice, 100% ice etc) rather than a continuous concentration.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <aside class="side-column">
+        <section class="panel">
+          <div class="panel-kicker">Current frame</div>
+          <div class="frame-title" id="frame-title">—</div>
+          <div class="frame-sub" id="frame-sub">—</div>
+          <div class="stat-grid">
+            <div class="stat">
+              <span class="stat-label">Tiles shown</span>
+              <span class="stat-value" id="stat-tiles">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Grid coverage</span>
+              <span class="stat-value" id="stat-coverage">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Same-day only</span>
+              <span class="stat-value" id="stat-exact">—</span>
+            </div>
+          </div>
+          <div class="meter" aria-hidden="true"><span id="coverage-bar"></span></div>
+          <div class="meter-note" id="meter-note">—</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-kicker">Chart composition <span class="muted">(non-land area)</span></div>
+          <div class="stackbar" id="class-bar"></div>
+          <div class="stackcaption" id="class-caption">—</div>
+        </section>
+
+        <section class="panel metrics-panel">
+          <div class="panel-kicker">Model Performance <span class="muted">· test split</span></div>
+          <div class="metric-row">
+            <div class="metric"><b id="m-acc">—</b><span>overall accuracy</span></div>
+            <div class="metric"><b id="m-iou">—</b><span>mean IoU</span></div>
+          </div>
+          <div class="metric-note" id="m-note">—</div>
+          <details class="per-class">
+            <summary>Per-class IoU</summary>
+            <div id="per-class-iou" class="bars"></div>
+          </details>
+        </section>
+
+        <section class="panel fineprint">
+          <p>
+            <b>Data:</b> Arctic Sea Ice Image Masking (Sylvester, 2021), CC BY-NC 4.0 ·
+            Canadian Ice Service charts · Natural Earth coastline.
+          </p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-kicker">Selected tile</div>
+          <div class="readout" id="readout">
+            <p class="readout-empty">Hover any tile on the map to inspect its date, chart class and model prediction.</p>
+          </div>
+        </section>
+        
+      </aside>
+    </main>
+  </div>
+
+  <script src="data/atlas.js"></script>
+  <script src="data/metrics.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

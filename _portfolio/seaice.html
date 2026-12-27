@@ -32,4 +32,28 @@ While this model might not be generalizable enough to reliably implement in indu
 towards automating sea ice mapping.
 <hr>
 This examples illustrates how closely the model's predictions of sea ice concentration match the ground truth map.
-<br/><br/><img src='/images/seaice.png'>
+<br/><br/>
+<div style="width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid #334155; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.35); background: #070c13;">
+  <iframe id="seaice-atlas-embed" src="/seaice/index.html" title="Hudson Bay Sea Ice Mapping interactive atlas" style="display: block; width: 100%; height: 1500px; border: 0; background: #070c13;"></iframe>
+</div>
+<script>
+(function () {
+  var frame = document.getElementById("seaice-atlas-embed");
+  if (!frame) return;
+  function fit() {
+    try {
+      var doc = frame.contentDocument;
+      if (!doc || !doc.documentElement) return;
+      var h = Math.max(doc.documentElement.scrollHeight, doc.body ? doc.body.scrollHeight : 0);
+      if (h > 400) frame.style.height = Math.ceil(h) + "px";
+    } catch (e) {}
+  }
+  frame.addEventListener("load", function () {
+    fit();
+    try {
+      new ResizeObserver(fit).observe(frame.contentDocument.body);
+    } catch (e) {}
+  });
+  window.addEventListener("resize", fit);
+})();
+</script>
