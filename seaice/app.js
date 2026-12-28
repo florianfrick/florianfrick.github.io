@@ -20,6 +20,7 @@
   const CLASS_KEYS = ["open_water", "conc_1", "conc_2", "conc_3", "conc_4", "conc_5", "conc_6", "land"];
   const DEFAULT_HINT = "Hover a tile · <kbd>1</kbd>–<kbd>4</kbd> views · <kbd>←</kbd><kbd>→</kbd> dates · <kbd>space</kbd> play";
   const COMPARE_HINT = "Drag the divider · <kbd>1</kbd>–<kbd>4</kbd> views · <kbd>←</kbd><kbd>→</kbd> dates · <kbd>space</kbd> play";
+  const CHART_ONLY_HINT = "Full CIS chart · no Sentinel-2/model patch this week · <kbd>1</kbd>–<kbd>4</kbd> views · <kbd>←</kbd><kbd>→</kbd> dates · <kbd>space</kbd> play";
 
   function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
 
@@ -63,7 +64,7 @@
     const dateParam = params.get("d");
     const dateIndex = dateParam ? nearestWeekIndex(dateParam) : nearestWeekIndex(DEFAULT_DATE);
     const layerParam = params.get("l");
-    const layer = ["image", "truth", "pred", "compare"].includes(layerParam) ? layerParam : "truth";
+    const layer = ["image", "truth", "pred", "compare"].includes(layerParam) ? layerParam : "compare";
     const x = clamp(parseFloat(params.get("x")) || 0.5, 0.04, 0.96);
     return { dateIndex, layer, compareX: x };
   })();
@@ -309,10 +310,12 @@
 
   function renderLayers() {
     const isCompare = state.layer === "compare";
+    const hasModel = currentDate().window_count > 0;
+    const compareSplit = isCompare && hasModel;
     layerImgs.image.classList.toggle("is-active", state.layer === "image");
     layerImgs.truth.classList.toggle("is-active", state.layer === "truth" || isCompare);
-    layerImgs.pred.classList.toggle("is-active", state.layer === "pred" || isCompare);
-    if (isCompare) {
+    layerImgs.pred.classList.toggle("is-active", state.layer === "pred" || compareSplit);
+    if (compareSplit) {
       layerImgs.truth.style.clipPath =
         `inset(0 ${((1 - state.compareX) * 100).toFixed(2)}% 0 0)`;
       layerImgs.pred.style.clipPath =
@@ -321,12 +324,12 @@
       layerImgs.truth.style.clipPath = "";
       layerImgs.pred.style.clipPath = "";
     }
-    stage.classList.toggle("is-compare", isCompare);
+    stage.classList.toggle("is-compare", compareSplit);
     const pct = `${(state.compareX * 100).toFixed(2)}%`;
     compareLine.style.left = pct;
     compareHandle.style.left = pct;
     compareHandle.setAttribute("aria-valuenow", String(Math.round(state.compareX * 100)));
-    mapHint.innerHTML = isCompare ? COMPARE_HINT : DEFAULT_HINT;
+    mapHint.innerHTML = compareSplit ? COMPARE_HINT : (isCompare ? CHART_ONLY_HINT : DEFAULT_HINT);
     Object.entries(layerImgs).forEach(([name, img]) => {
       img.alt = `${LAYER_NAMES[name]} for ${currentDate().label}`;
     });
@@ -413,10 +416,13 @@
     canvas.width = cw;
     canvas.height = ch;
 
+    layerImgs.truth.src = `assets/${d.stamp}_truth.png`;
     if (!empty) {
       layerImgs.image.src = `assets/${d.stamp}_image.webp`;
-      layerImgs.truth.src = `assets/${d.stamp}_truth.png`;
       layerImgs.pred.src = `assets/${d.stamp}_pred.png`;
+    } else {
+      layerImgs.image.removeAttribute("src");
+      layerImgs.pred.removeAttribute("src");
     }
     stage.classList.toggle("is-empty", empty);
     renderLayers();
@@ -436,10 +442,10 @@
       const afterEnd = DATA.last_observation && d.id > DATA.last_observation;
       const end = afterEnd ? ` · dataset ends ${prettyDate(DATA.last_observation)}` : "";
       $("caption-meta").textContent =
-        `No usable patch within ±${DATA.window_days} days${end}`;
-      $("frame-sub").textContent = "No observations in this ±7-day window";
+        `Full CIS chart · no Sentinel-2 patch within ±${DATA.window_days} days${end}`;
+      $("frame-sub").textContent = "Full CIS chart · no Sentinel-2/model patch";
       $("meter-note").textContent =
-        `No patch falls within ±${DATA.window_days} days of this date. ` +
+        `The full CIS chart is shown for this week; no Sentinel-2 patch falls within ±${DATA.window_days} days. ` +
         `Across the whole dataset, imagery exists for ${DATA.grid.dataset_present} of ${DATA.grid.cells} cells.`;
     } else {
       $("caption-meta").textContent =
@@ -462,10 +468,11 @@
 
     const bar = $("class-bar");
     bar.innerHTML = "";
-    if (empty) {
-      $("class-caption").textContent = "No chart tiles in this ±7-day window.";
+    const shares = d.class_share || [];
+    if (!shares.some((share) => share > 0)) {
+      $("class-caption").textContent = "No CIS chart data in this frame.";
     } else {
-      d.class_share.forEach((share, i) => {
+      shares.forEach((share, i) => {
         if (share <= 0) return;
         const span = document.createElement("span");
         span.style.width = `${(share * 100).toFixed(2)}%`;
@@ -473,12 +480,12 @@
         span.title = `${DATA.classes[i].label}: ${(share * 100).toFixed(1)}%`;
         bar.appendChild(span);
       });
-      const ranked = d.class_share
+      const ranked = shares
         .map((share, i) => ({ share, i }))
         .sort((a, b) => b.share - a.share)
         .slice(0, 3);
       $("class-caption").innerHTML =
-        `Across shown chart tiles: ` +
+        `Across full CIS chart: ` +
         ranked.map(({ share, i }) =>
           `<b>${DATA.classes[i].label}</b> ${(share * 100).toFixed(0)}%`).join(" · ") +
         ` <span class="muted">(share of non-land chart pixels)</span>`;
@@ -627,8 +634,10 @@
   function preloadFrame(i) {
     const n = DATA.dates.length;
     const d = DATA.dates[((i % n) + n) % n];
-    if (!d || d.window_count === 0) return;
-    ["image", "truth", "pred"].forEach((layer) => {
+    if (!d) return;
+    const layers = ["truth"];
+    if (d.window_count > 0) layers.push("image", "pred");
+    layers.forEach((layer) => {
       const ext = layer === "image" ? "webp" : "png";
       const src = `assets/${d.stamp}_${layer}.${ext}`;
       if (preloaded.has(src)) return;

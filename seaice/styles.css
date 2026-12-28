@@ -513,8 +513,8 @@ kbd {
 .note b { color: #d3e2e7; font-weight: 600; }
 
 /* Empty week state (after the dataset ends) */
-.stage.is-empty .map-img.layer { opacity: 0 !important; }
-.stage.is-empty .compare-ui { display: none; }
+.stage.is-empty #img-image,
+.stage.is-empty #img-pred { opacity: 0 !important; }
 .stage.is-empty .map-caption { border-color: rgba(255, 210, 122, 0.18); }
 
 /* Coverage graph in notes grid */

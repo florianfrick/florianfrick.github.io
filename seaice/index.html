@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hudson Bay Patch Atlas</title>
+  <title>Hudson Bay Ice Charts · Sentinel 2</title>
   <meta name="description" content="A static patch mosaic of Hudson Bay sea ice: Sentinel-2 imagery, CIS analyst charts and a SegFormer-B4 prediction.">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -42,9 +42,9 @@
             </div>
             <div class="control-group layer-group" id="layer-controls" role="tablist" aria-label="Layer">
               <button class="chip" data-layer="image" role="tab" aria-selected="false">S2 Satellite</button>
-              <button class="chip" data-layer="truth" role="tab" aria-selected="true">CIS chart</button>
+              <button class="chip" data-layer="truth" role="tab" aria-selected="false">CIS chart</button>
               <button class="chip" data-layer="pred" role="tab" aria-selected="false">Model</button>
-              <button class="chip chip-compare" data-layer="compare" role="tab" aria-selected="false" title="Split view: drag the divider to compare chart and model">Compare</button>
+              <button class="chip chip-compare" data-layer="compare" role="tab" aria-selected="true" title="Split view: drag the divider to compare chart and model">Compare</button>
             </div>
           </div>
 
@@ -52,7 +52,7 @@
             <div class="stage" id="stage">
               <img id="basemap" class="map-img" src="assets/basemap.png" alt="" draggable="false">
               <img id="img-image" class="map-img layer" alt="Sentinel-2 false-colour patch mosaic" draggable="false">
-              <img id="img-truth" class="map-img layer is-active" alt="CIS analyst chart patch mosaic" draggable="false">
+              <img id="img-truth" class="map-img layer" alt="CIS analyst chart" draggable="false">
               <img id="img-pred" class="map-img layer" alt="SegFormer prediction patch mosaic" draggable="false">
               <div class="map-labels" id="map-labels" aria-hidden="true"></div>
               <div class="map-orientation" aria-hidden="true">
@@ -73,7 +73,7 @@
                 <div class="caption-meta" id="caption-meta">—</div>
               </div>
               <div class="tooltip" id="tooltip" hidden></div>
-              <div class="map-hint" id="map-hint">Hover a tile · <kbd>1</kbd>–<kbd>4</kbd> views · <kbd>←</kbd><kbd>→</kbd> dates · <kbd>space</kbd> play</div>
+              <div class="map-hint" id="map-hint">Drag the divider · <kbd>1</kbd>–<kbd>4</kbd> views · <kbd>←</kbd><kbd>→</kbd> dates · <kbd>space</kbd> play</div>
             </div>
           </div>
 
